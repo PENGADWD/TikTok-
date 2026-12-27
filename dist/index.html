@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Rupa Studio · 马来西亚商品图工作台</title>
+<link rel="icon" href="mark.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><img src="mark.svg" alt="" width="34" height="34">Rupa <b>Studio</b></div>
+  <nav><button class="current" id="home"><i data-i="grid"></i>工作台</button><button id="library"><i data-i="folder"></i>项目库</button></nav>
+  <div class="spacer"></div>
+  <span class="region"><span class="flag" aria-hidden="true">☾</span>马来西亚</span>
+  <button id="help" class="iconbtn" title="使用帮助" aria-label="使用帮助"><i data-i="help"></i></button>
+  <button id="new" class="outline"><i data-i="plus"></i>新建项目</button>
+</header>
+<main>
+  <aside class="form">
+    <div class="scroll">
+      <h2>商品资料<button id="fromLink" class="textbtn"><i data-i="link"></i><span>导入链接</span></button></h2>
+      <div id="source"></div>
+      <div class="label">商品图片 <small id="picCount"></small></div>
+      <div id="photos" class="photos"></div>
+      <input id="files" type="file" multiple accept="image/jpeg,image/png,image/webp" hidden>
+      <label for="product">商品名称</label>
+      <input id="product" maxlength="80" placeholder="输入商品名称，如 Tumbler" autocomplete="off">
+      <label for="facts">商品卖点<button type="button" class="subbtn" id="analyze"><i data-i="stars"></i>智能分析</button></label>
+      <textarea id="facts" rows="3" maxlength="500" placeholder="每行一个实物可验证的卖点，可先用中文记录"></textarea>
+      <div id="factNote" class="hint" hidden></div>
+      <hr>
+      <h2>生成设置</h2>
+      <label for="style">视觉风格</label>
+      <div class="styleSelect"><i data-i="wand"></i><select id="style" aria-label="视觉风格"><option value="auto">智能匹配</option><option value="studio">简约商业</option><option value="life">自然生活</option><option value="bold">醒目带货</option></select><i data-i="down"></i></div>
+      <div class="label">文案语言</div>
+      <div class="options" id="language"><button data-lang="ms">马来语</button><button data-lang="en">英语</button></div>
+      <div class="label">图片比例</div>
+      <div class="options shapes" id="ratios"><button data-ratio="1:1"><i></i>1:1</button><button data-ratio="3:4"><i></i>3:4</button><button data-ratio="9:16"><i></i>9:16</button></div>
+    </div>
+    <div class="actions"><button id="make" class="primary big"><i data-i="stars"></i>生成套图</button></div>
+  </aside>
+  <section class="workspace">
+    <div class="stageHead">
+      <div class="pj"><button id="title" title="修改项目名称"></button><i data-i="edit"></i><span id="sample">示例</span></div>
+      <div class="spacer"></div>
+      <button class="iconbtn" id="undo" title="撤销" aria-label="撤销"><i data-i="undo"></i></button>
+      <button class="iconbtn" id="redo" title="重做" aria-label="重做"><i data-i="redo"></i></button>
+      <div class="divider"></div>
+      <button class="iconbtn" id="expand" title="放大查看" aria-label="放大查看"><i data-i="expand"></i></button>
+    </div>
+    <div id="stage">
+      <button class="circle" id="prev" title="上一张" aria-label="上一张"><i data-i="left"></i></button>
+      <div id="paper"><canvas id="preview" aria-label="当前图片预览"></canvas></div>
+      <div id="blank" hidden><div class="emptyArt"><i data-i="photo"></i></div><h3>从一张商品照片开始</h3><p>拖入实拍图，或粘贴商品截图</p><button class="outline" id="pick">选择照片</button></div>
+      <button class="circle" id="next" title="下一张" aria-label="下一张"><i data-i="right"></i></button>
+    </div>
+    <div id="statusLine"><span id="info"></span></div>
+    <div id="editbar">
+      <button id="edit"><i data-i="type"></i>编辑文案</button>
+      <button id="adjust"><i data-i="crop"></i>调整图片</button>
+      <button id="paint"><i data-i="palette"></i>配色</button>
+      <div class="divider"></div>
+      <button class="iconbtn" id="single" title="下载当前图" aria-label="下载当前图"><i data-i="download"></i></button>
+    </div>
+  </section>
+  <aside class="rail">
+    <div class="scroll">
+      <h2>套图列表 <span id="count"></span><div class="spacer"></div><button id="add" title="新增画面" aria-label="新增画面" class="square"><i data-i="plus"></i></button></h2>
+      <div id="pages"></div>
+      <div class="manage"><button id="duplicate"><i data-i="copy"></i>复制</button><span></span><button id="remove"><i data-i="trash"></i>删除</button></div>
+    </div>
+    <div class="tail">
+      <button class="ai" id="ai"><i data-i="wand"></i>AI 场景创作<i data-i="external"></i></button>
+      <button id="export" class="dark big"><i data-i="download"></i>导出套图</button>
+      <small id="saveState" role="status"></small>
+    </div>
+  </aside>
+</main>
+<dialog id="modal" aria-labelledby="dialogTitle"></dialog>
+<div id="toast" role="status" hidden></div>
+<script src="example.js"></script><script src="core.js"></script><script src="render.js"></script><script src="studio.js"></script><script src="delivery.js"></script>
+</body></html>
